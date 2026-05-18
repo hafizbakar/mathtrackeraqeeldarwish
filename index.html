@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 2 Math Progress Tracker</title>
+    <meta name="description" content="A premium tracker for Form 2 KSSM Mathematics progress.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-square-root-variable"></i>
+                <h2>MathTrack Pro</h2>
+            </div>
+            
+            <div class="student-profile">
+                <div class="avatar">
+                    <img src="profile.jpg" alt="Student Profile Picture">
+                </div>
+                <div class="student-info">
+                    <h3>Aqeel Darwish Mohd Hafiz</h3>
+                    <p>Form 2 Teta</p>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li class="active"><a href="#" id="nav-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#" id="nav-chapters"><i class="fa-solid fa-book-open"></i> Chapters</a></li>
+                    <li><a href="#" id="nav-analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="#" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="upcoming-exam glass-panel-inner">
+                <h4>Next Exam</h4>
+                <p>Mid-Term Assessment</p>
+                <div class="countdown">
+                    <span>14</span> Days
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Welcome back, let's track your Math progress!</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" id="add-mark-btn"><i class="fa-solid fa-plus"></i> Add Mark</button>
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">2</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon purple-gradient">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Overall Average</h3>
+                        <div class="stat-value" id="overall-average">78%</div>
+                        <div class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +4% from last month</div>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon blue-gradient">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Chapters Mastered</h3>
+                        <div class="stat-value"><span id="chapters-mastered">5</span> / 13</div>
+                        <div class="stat-trend"><i class="fa-solid fa-check-double"></i> Form 2 KSSM</div>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon orange-gradient">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Current Goal</h3>
+                        <div class="stat-value">85%</div>
+                        <div class="progress-bar-container mt-2">
+                            <div class="progress-bar-fill orange-bg" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <section class="chart-section glass-panel">
+                    <div class="section-header">
+                        <h2>Performance Over Time</h2>
+                        <select class="glass-select">
+                            <option>This Year</option>
+                            <option>Last 6 Months</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <!-- Chart.js canvas will go here -->
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="recent-chapters glass-panel">
+                    <div class="section-header">
+                        <h2>Chapter Progress</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <div class="chapter-list" id="chapter-list-container">
+                        <!-- Dynamic list generated by JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for adding marks -->
+    <div class="modal-overlay" id="add-mark-modal">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h2>Add New Mark</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-mark-form">
+                    <div class="form-group">
+                        <label for="chapter-select">Select Chapter</label>
+                        <select id="chapter-select" required class="glass-input">
+                            <option value="" disabled selected>Choose a Form 2 Math Chapter</option>
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mark-input">Score (%)</label>
+                        <input type="number" id="mark-input" min="0" max="100" required class="glass-input" placeholder="e.g. 85">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-input">Date Completed</label>
+                        <input type="date" id="date-input" required class="glass-input">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Save Progress</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
